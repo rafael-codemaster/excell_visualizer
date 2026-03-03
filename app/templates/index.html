@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Excel Visualizer - SDX Placeholders</title>
+    <link rel="stylesheet" href="/sdx/css/sdx.min.css" />
+    <link rel="stylesheet" href="/sdx/css/webcomponents.min.css" />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <h1>Excel Visualizer</h1>
+          <p>Placeholder UI mit den Swisscom SDX components.</p>
+        </div>
+        <div class="hero-actions">
+          <sdx-button label="Upload File" theme="primary"></sdx-button>
+          <sdx-button label="Use Sample" theme="secondary"></sdx-button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <sdx-card layout="default" label="Upload" description="Drop an .xlsx file to get started.">
+          <div slot="interaction">
+            <sdx-button label="Choose File" theme="primary"></sdx-button>
+          </div>
+        </sdx-card>
+
+        <sdx-card layout="default" label="Preview" description="Show first rows and sheet names.">
+          <div slot="interaction">
+            <sdx-button label="Refresh" theme="secondary"></sdx-button>
+          </div>
+        </sdx-card>
+
+        <sdx-card layout="default" label="Charts" description="Line, bar, and pie charts.">
+          <div slot="interaction">
+            <sdx-button label="Generate" theme="primary"></sdx-button>
+          </div>
+        </sdx-card>
+      </section>
+
+      <section class="panel">
+        <h2>Filters</h2>
+        <div class="form-row">
+          <sdx-input label="Sheet name" placeholder="Sheet1"></sdx-input>
+          <sdx-select label="Chart type" placeholder="Select chart">
+            <sdx-select-option value="line">Line</sdx-select-option>
+            <sdx-select-option value="bar">Bar</sdx-select-option>
+            <sdx-select-option value="pie">Pie</sdx-select-option>
+          </sdx-select>
+        </div>
+        <div class="form-row">
+          <sdx-input label="X axis column" placeholder="Date"></sdx-input>
+          <sdx-input label="Y axis column" placeholder="Revenue"></sdx-input>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Workflow</h2>
+        <sdx-progress-full>
+          <sdx-progress-full-step label="Upload"></sdx-progress-full-step>
+          <sdx-progress-full-step label="Preview"></sdx-progress-full-step>
+          <sdx-progress-full-step label="Configure"></sdx-progress-full-step>
+          <sdx-progress-full-step label="Visualize"></sdx-progress-full-step>
+        </sdx-progress-full>
+      </section>
+
+      <section class="panel">
+        <h2>Tabs</h2>
+        <sdx-tabs>
+          <sdx-tabs-item label="Summary">
+            <p class="tab-copy">Summary placeholder text.</p>
+          </sdx-tabs-item>
+          <sdx-tabs-item label="Charts">
+            <p class="tab-copy">Chart placeholder container.</p>
+          </sdx-tabs-item>
+          <sdx-tabs-item label="Data">
+            <p class="tab-copy">Table placeholder container.</p>
+          </sdx-tabs-item>
+        </sdx-tabs>
+      </section>
+
+      <section class="panel">
+        <h2>Status</h2>
+        <div class="tag-row">
+          <sdx-tag label="Ready" theme="success"></sdx-tag>
+          <sdx-tag label="Needs mapping" theme="warning"></sdx-tag>
+          <sdx-tag label="Error state" theme="error"></sdx-tag>
+        </div>
+        <div class="loading-row">
+          <sdx-loading-spinner sr-hint="Loading preview"></sdx-loading-spinner>
+          <span>Preview am Laden...</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>FAQ</h2>
+        <sdx-accordion>
+          <sdx-accordion-item>
+            <sdx-accordion-item-header>Frage</sdx-accordion-item-header>
+            <sdx-accordion-item-body>
+              <sdx-accordion-item-section>Antwort</sdx-accordion-item-section>
+            </sdx-accordion-item-body>
+          </sdx-accordion-item>
+          <sdx-accordion-item>
+            <sdx-accordion-item-header>Frage 2</sdx-accordion-item-header>
+            <sdx-accordion-item-body>
+              <sdx-accordion-item-section>Antwort 2</sdx-accordion-item-section>
+            </sdx-accordion-item-body>
+          </sdx-accordion-item>
+        </sdx-accordion>
+      </section>
+    </main>
+
+    <script type="module">
+      import { defineCustomElements } from "/sdx/js/webcomponents/loader/index.js";
+      defineCustomElements();
+    </script>
+  </body>
+</html>
